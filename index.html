@@ -362,118 +362,139 @@
     font-size: 18px;
     box-shadow: 0 6px 0 #24521d;
   }
-  .lawn {
-    position: relative;
-    height: 252px;
-    border-radius: 18px;
-    overflow: hidden;
-    touch-action: none;
-    background: repeating-linear-gradient(#8ed07a, #8ed07a 84px, #79c466 84px, #79c466 168px);
-    box-shadow: inset 0 0 0 3px #2f6a2c;
+  .zscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    background: #5a3d22;
+    color: #241910;
   }
-  .house {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 42px;
-    height: 100%;
+  .zbar {
+    flex: none;
+    height: 48px;
     display: flex;
     align-items: center;
-    pointer-events: none;
+    gap: 8px;
+    padding: 0 8px;
+    color: #fffaf3;
   }
-  .house svg { width: 40px; height: 52px; }
-  .cell {
-    position: absolute;
+  .zbar .back { color: #fffaf3; background: transparent; min-width: 40px; }
+  .zbar .grow { color: #fffaf3; }
+  .zbar .title { color: #fffaf3; }
+  .ztool, .zspeeds button {
+    min-height: 36px;
+    padding: 0 10px;
     border-radius: 12px;
-    background: transparent;
+    background: #fffaf3;
+    color: #241910;
+    font-weight: 800;
+    border: 2px solid transparent;
   }
-  .cell:active { background: rgba(255,255,255,.28); }
-  .zactors { position: absolute; inset: 0; pointer-events: none; }
-  .plant {
+  .ztool.on { background: #241910; color: #fffaf3; }
+  .zspeeds { display: flex; gap: 8px; margin: 8px 0 12px; }
+  .zspeeds button { flex: 1; min-height: 46px; border: 2px solid #eadcc6; box-shadow: 0 4px 0 var(--shadow); }
+  .zspeeds button.on { background: #241910; color: #fffaf3; border-color: #241910; }
+  .zbelt {
+    position: relative;
+    flex: none;
+    height: 102px;
+    overflow: hidden;
+    touch-action: none;
+    background: repeating-linear-gradient(90deg, #6a4b2c 0 16px, #7b5a34 16px 32px);
+    box-shadow: inset 0 8px 0 rgba(0,0,0,.12), inset 0 -8px 0 rgba(0,0,0,.12);
+  }
+  .zcard {
     position: absolute;
+    top: 50%;
+    width: 76px;
+    height: 86px;
+    margin-top: -43px;
+    border-radius: 14px;
+    background: #fffaf3;
+    box-shadow: 0 5px 0 #c4b18a;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-  }
-  .plant .pic { width: 46px; height: 46px; }
-  .zbody {
-    position: absolute;
-    width: 58px;
-    height: 72px;
-    margin-top: 8px;
-    margin-left: -29px;
-  }
-  .zbody svg { width: 48px; height: 48px; display: block; margin: 18px auto 0; }
-  .zsign {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    transform: translateX(-50%);
-    width: 70px;
-    background: #fffaf3;
-    border-radius: 8px;
-    padding: 1px 4px;
-    font-family: Georgia, Palatino, serif;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.15;
-    text-align: center;
-    box-shadow: 0 2px 0 rgba(36,25,16,.12);
-  }
-  .pea {
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    margin-top: 36px;
-    border-radius: 50%;
-    background: #b6ff57;
-    box-shadow: 0 0 0 3px #3d7a32;
-  }
-  .znote {
-    min-height: 28px;
-    margin: 8px 0;
-    font-size: 14px;
-    font-weight: 800;
-    line-height: 1.35;
-  }
-  .znote.ok { color: var(--green-d); }
-  .znote.bad { color: var(--coral-d); }
-  .zhand {
-    display: flex;
-    gap: 8px;
-    align-items: stretch;
-    min-height: 104px;
     touch-action: none;
   }
-  .zcarditem {
-    width: 78px;
-    flex: 0 0 auto;
-    background: #fff;
-    border-radius: 16px;
-    padding: 6px 4px 8px;
-    text-align: center;
-    border: 2px solid #eadcc6;
-    box-shadow: 0 4px 0 var(--shadow);
-  }
-  .zcarditem.on { border-color: var(--ink); transform: translateY(-4px); }
-  .zcarditem .zh {
+  .zcard .pic { width: 48px; height: 48px; }
+  .zcard .zh { font-size: 11px; font-weight: 800; line-height: 1.15; max-height: 2.3em; overflow: hidden; text-align: center; padding: 0 4px; }
+  .zcard.sel { box-shadow: 0 0 0 3px #ffe14a, 0 5px 0 #c4b18a; }
+  .zcard.drag { opacity: .35; }
+  .zcard.hint { box-shadow: 0 0 0 4px #e25b45, 0 5px 0 #c4b18a; }
+  .zfield { position: relative; flex: 1; overflow: hidden; touch-action: none; background: #7cc95a; }
+  .zlane { position: absolute; left: 0; right: 0; }
+  .zlane:nth-child(odd) { background: #86d163; }
+  .zlane:nth-child(even) { background: #74c252; }
+  .zsoil { position: absolute; top: 12%; bottom: 12%; border-radius: 10px; background: #5c3b22; }
+  .zcell { position: absolute; top: 16%; bottom: 16%; border-radius: 8px; background: #7a5232; }
+  .zcell.hl { box-shadow: inset 0 0 0 3px #ffe14a; }
+  .zhouse { position: absolute; left: 2px; top: 0; bottom: 0; width: 40px; display: flex; align-items: center; pointer-events: none; z-index: 2; }
+  .zhouse svg { width: 36px; height: 46px; }
+  .zcart { position: absolute; z-index: 4; top: 50%; left: 10%; transform: translate(-50%, -50%); font-size: 26px; }
+  .ztur { position: absolute; z-index: 3; width: 52px; height: 52px; transform: translate(-50%, -62%); pointer-events: none; }
+  .ztur .pic { width: 48px; height: 48px; }
+  .ztur.wilt { opacity: .25; filter: grayscale(1); }
+  .zmon { position: absolute; z-index: 4; width: 72px; transform: translate(-50%, -58%); pointer-events: none; text-align: center; }
+  .zmon svg { width: 48px; height: 48px; display: block; margin: 0 auto; }
+  .zmon .zsign {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    display: inline-block;
+    width: auto;
+    max-width: 88px;
+    margin-bottom: 2px;
+    background: #fffaf3;
+    border-radius: 8px;
+    padding: 1px 5px;
+    font-family: Georgia, Palatino, serif;
     font-size: 12px;
-    font-weight: 800;
-    line-height: 1.2;
-    max-height: 2.4em;
-    overflow: hidden;
+    font-weight: 700;
+    line-height: 1.15;
   }
-  .shovel {
-    flex: 0 0 auto;
-    align-self: center;
-    min-height: 64px;
-    padding: 8px 10px;
-    border-radius: 14px;
-    background: #fff;
-    border: 2px solid #eadcc6;
+  .zmon.hint .zsign { background: #ffe08a; }
+  .zpea {
+    position: absolute;
+    z-index: 5;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    background: #c6ff57;
+    box-shadow: 0 0 0 3px #2f7a32;
+    pointer-events: none;
+  }
+  .zfloat {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%);
+    z-index: 6;
+    max-width: 92%;
+    background: rgba(255,250,243,.95);
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .zfloat.ok { color: #146036; }
+  .zfloat.bad { color: #b93b2a; }
+  .zpause {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    background: rgba(36,25,16,.45);
+    color: #fffaf3;
+    font-size: 22px;
     font-weight: 800;
   }
-  .shovel.on { background: var(--ink); color: #fffaf3; }
+  .zpause.hide { display: none; }
   .zghost {
     position: fixed;
     z-index: 40;
@@ -483,6 +504,7 @@
     pointer-events: none;
     display: none;
   }
+
 </style>
 </head>
 <body>
@@ -1899,7 +1921,7 @@ function pictureOf(en, size) {
 function renderHome() {
   var wrongN = load().wrong.length;
   var html = '<header class="top"><div><h1>单词闯关</h1><p class="sub">北京版四年级上册 · ' + WORDS.length + ' 个词<br>和闯关单是同一批，这里按意思分关。</p></div><div class="stamp">闯</div></header>';
-  html += '<button class="zbanner" data-act="zmenu">打僵尸 · 拖卡片种到草地上</button>';
+  html += '<button class="zbanner" data-act="zmenu">打僵尸 · 单词保卫战</button>';
   GROUPS.forEach(function (g) {
     html += '<div class="group">' + g.title + '</div><div class="track">';
     CATS.filter(function (c) { return c.group === g.id; }).forEach(function (c) {
@@ -2007,371 +2029,527 @@ function renderResult() {
   return html;
 }
 var zrun = null;
+var ZLANES = 3, ZCOLS = 5, ZCOL0 = 16, ZCW = 15, ZEND = 12;
+var ZSPEEDS = [
+  { name: '慢慢来', cross: 46, gap: 9, card: 3.2, belt: 16 },
+  { name: '正常', cross: 32, gap: 7, card: 2.6, belt: 12 },
+  { name: '挑战', cross: 22, gap: 5.2, card: 2.1, belt: 9 }
+];
 var ZOMBIE_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="34" width="32" height="24" rx="8" fill="#6d7c45"/><circle cx="32" cy="24" r="14" fill="#d5e2a4"/><circle cx="26" cy="23" r="2.2" fill="#243022"/><circle cx="38" cy="23" r="2.2" fill="#243022"/><path d="M26 30 q6 5 12 0" fill="none" stroke="#243022" stroke-width="2" stroke-linecap="round"/><rect x="10" y="40" width="10" height="7" rx="3" fill="#6d7c45"/><rect x="44" y="40" width="10" height="7" rx="3" fill="#6d7c45"/></svg>';
 function stopZombie() {
   if (zrun && zrun.raf) cancelAnimationFrame(zrun.raf);
-  document.removeEventListener('pointerdown', zPtrDown);
-  document.removeEventListener('pointermove', zPtrMove);
-  document.removeEventListener('pointerup', zPtrUp);
-  document.removeEventListener('pointercancel', zPtrUp);
+  document.removeEventListener('pointermove', zMove);
+  document.removeEventListener('pointerup', zUp);
+  document.removeEventListener('pointercancel', zUp);
   var g = document.getElementById('zghost');
   if (g) g.remove();
   zrun = null;
 }
-function cellPos(lane, col) {
-  return { left: (16 + col * 18) + '%', top: (lane * 33.33) + '%', w: '17%', h: '33.33%' };
+function zPic(en) { return pictureOf(en).replace(' data-act="say"', ''); }
+function zColX(col) { return ZCOL0 + col * ZCW + ZCW / 2; }
+function zWaves(n) {
+  if (n <= 4) return [n];
+  if (n <= 7) return [3, n - 3];
+  return [3, 3, n - 6];
 }
-function colX(col) { return 16 + col * 18 + 8.5; }
 function zPack(catId) {
   var src = catId === 'mix' ? shuffle(WORDS) : shuffle(wordsIn(catId));
-  var pack = [];
-  var skip = {};
-  for (var i = 0; i < src.length && pack.length < 8; i++) {
-    var w = src[i];
-    if (skip[w.en]) continue;
-    pack.push(w);
-    if (w.twin) skip[w.twin] = 1;
+  var pack = [], skip = {};
+  for (var i = 0; i < src.length && pack.length < 10; i++) {
+    if (skip[src[i].en]) continue;
+    pack.push(src[i]);
+    if (src[i].twin) skip[src[i].twin] = 1;
   }
   return pack;
 }
-function openLane() {
-  var n = [0, 0, 0];
-  zrun.zombies.forEach(function (z) { if (!z.dying) n[z.lane]++; });
-  var best = 0;
-  for (var i = 1; i < 3; i++) if (n[i] < n[best]) best = i;
-  return best;
-}
-function paintHud() {
-  if (!zrun) return;
-  var prog = document.getElementById('zprog');
-  var hearts = document.getElementById('zhearts');
-  if (prog) prog.textContent = zrun.hits + ' / ' + zrun.pack.length;
-  if (hearts) {
-    var s = '';
-    for (var i = 0; i < 3; i++) s += i < zrun.lives ? '❤' : '♡';
-    hearts.textContent = s;
-  }
-}
-function note(text, ok, en) {
-  if (!zrun) return;
-  var el = document.getElementById('znote');
+function zAlive() { return zrun.mons.filter(function (m) { return !m.dead; }); }
+function zBanner(text, ok, en) {
+  var el = document.getElementById('zfloat');
   if (!el) return;
-  el.className = 'znote' + (ok === true ? ' ok' : ok === false ? ' bad' : '');
+  el.className = 'zfloat' + (ok === true ? ' ok' : ok === false ? ' bad' : '');
   el.innerHTML = esc(text) + (en ? ' <button class="horn" data-act="say" data-say="' + esc(en) + '">🔊</button>' : '');
 }
-function syncHand() {
-  var planted = {};
-  zrun.plants.forEach(function (p) { planted[p.en] = 1; });
-  var need = [];
-  function add(en) {
-    if (!en || planted[en] || need.indexOf(en) !== -1) return;
-    need.push(en);
+function zHud() {
+  var el = document.getElementById('zwave');
+  if (!el || !zrun) return;
+  var w = Math.min(zrun.wave, zrun.waves.length - 1);
+  var cars = zrun.carts.filter(function (c) { return c.state === 'ready'; }).length;
+  el.textContent = '第 ' + (w + 1) + ' 波 · ' + zrun.hits + '/' + zrun.pack.length + '  🚗×' + cars;
+}
+function zCellAt(cx, cy) {
+  var field = document.getElementById('zfield');
+  if (!field) return null;
+  var r = field.getBoundingClientRect();
+  if (cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) return null;
+  var xp = (cx - r.left) / r.width * 100;
+  var lane = Math.floor((cy - r.top) / r.height * ZLANES);
+  var col = Math.floor((xp - ZCOL0) / ZCW);
+  if (lane < 0 || lane >= ZLANES || col < 0 || col >= ZCOLS) return null;
+  return { lane: lane, col: col };
+}
+function zHighlight(cell) {
+  var old = document.querySelector('.zcell.hl');
+  if (old) old.classList.remove('hl');
+  if (!cell || !zrun || zrun.grid[cell.lane][cell.col]) return;
+  var el = document.querySelector('.zcell[data-cell="' + cell.lane + '-' + cell.col + '"]');
+  if (el) el.classList.add('hl');
+}
+function zCancelPick() {
+  if (zrun && zrun.pick) {
+    zrun.pick.card.el.classList.remove('sel', 'drag');
+    zrun.pick = null;
   }
-  zrun.zombies.forEach(function (z) { if (!z.dying) add(z.en); });
-  var kept = [];
-  zrun.hand.forEach(function (w) {
-    if (need.indexOf(w.en) !== -1) kept.push(w);
-  });
-  var have = {};
-  kept.forEach(function (w) { have[w.en] = 1; });
-  need.forEach(function (en) {
-    if (!have[en]) kept.push(wordByEn(en));
-  });
-  zrun.hand = kept;
-  if (zrun.selected && !have[zrun.selected] && need.indexOf(zrun.selected) === -1) zrun.selected = '';
+  var g = document.getElementById('zghost');
+  if (g) g.style.display = 'none';
+  zHighlight(null);
 }
-function paintHand() {
-  var box = document.getElementById('zhand');
-  if (!box || !zrun) return;
-  var html = '';
-  zrun.hand.forEach(function (w) {
-    html += '<div class="zcarditem' + (zrun.selected === w.en ? ' on' : '') + '" data-card="' + esc(w.en) + '">' + pictureOf(w.en) + '<div class="zh">' + esc(w.zh) + '</div></div>';
-  });
-  if (!zrun.hand.length) html += '<div class="znote">牌都种上了，等它走到图跟前。</div>';
-  html += '<button class="shovel' + (zrun.shovel ? ' on' : '') + '" data-act="zshovel">铲子</button>';
-  box.innerHTML = html;
+function zNeeded() {
+  return zAlive().filter(function (m) {
+    var planted = zrun.plants.some(function (p) { return p.lane === m.lane && p.en === m.en && p.x < m.x; });
+    var onBelt = zrun.cards.some(function (c) { return c.en === m.en; });
+    return !planted && !onBelt;
+  }).sort(function (a, b) { return a.x - b.x; });
 }
-function paintActors() {
-  var box = document.getElementById('zactors');
-  if (!box || !zrun) return;
-  var html = '';
-  zrun.plants.forEach(function (p) {
-    var pos = cellPos(p.lane, p.col);
-    html += '<div class="plant" style="left:' + pos.left + ';top:' + pos.top + ';width:' + pos.w + ';height:' + pos.h + '">' + pictureOf(p.en) + '</div>';
-  });
-  zrun.zombies.forEach(function (z) {
-    if (z.dying) return;
-    html += '<div class="zbody" style="left:' + z.x + '%;top:' + (z.lane * 33.33) + '%"><div class="zsign">' + esc(z.en) + '</div>' + ZOMBIE_SVG + '</div>';
-  });
-  zrun.peas.forEach(function (p) {
-    html += '<div class="pea" style="left:' + p.x + '%;top:' + (p.lane * 33.33) + '%"></div>';
-  });
-  box.innerHTML = html;
+function zMakeCard() {
+  var belt = document.getElementById('zbelt');
+  if (!belt || !zrun) return;
+  var need = zNeeded();
+  var w;
+  if (need.length && (zrun.sinceNeed >= 2 || Math.random() < .45)) {
+    w = { en: need[0].en, zh: need[0].zh };
+    zrun.sinceNeed = 0;
+  } else {
+    var on = {};
+    zrun.cards.forEach(function (c) { on[c.en] = 1; });
+    var pool = zrun.pack.filter(function (x) { return !on[x.en]; });
+    if (!pool.length) pool = zrun.pack;
+    w = pool[Math.floor(Math.random() * pool.length)];
+    zrun.sinceNeed++;
+  }
+  var el = document.createElement('div');
+  el.className = 'zcard';
+  el.innerHTML = zPic(w.en) + '<div class="zh">' + esc(w.zh) + '</div>';
+  var c = { en: w.en, zh: w.zh, x: (belt.clientWidth || 320) + 8, el: el, born: zrun.t };
+  el.style.left = c.x + 'px';
+  el.addEventListener('pointerdown', function (e) { zStartPick(e, c); });
+  belt.appendChild(el);
+  zrun.cards.push(c);
 }
-function placeCard(en, lane, col) {
-  if (!zrun || zrun.over) return;
-  if (zrun.plants.some(function (p) { return p.lane === lane && p.col === col; })) { beep(false); return; }
-  var idx = -1;
-  for (var i = 0; i < zrun.hand.length; i++) if (zrun.hand[i].en === en) idx = i;
-  if (idx < 0) return;
-  var w = zrun.hand.splice(idx, 1)[0];
-  zrun.plants.push({ id: ++zrun.seq, lane: lane, col: col, en: w.en, zh: w.zh, cd: 0.15 });
-  zrun.selected = '';
+function zStepBelt(dt) {
+  var belt = document.getElementById('zbelt');
+  if (!belt) return;
+  var bw = belt.clientWidth || 320, cw = 76, gap = 10;
+  var v = bw / zrun.sp.belt;
+  zrun.cards.sort(function (a, b) { return a.x - b.x; });
+  var minX = 8;
+  zrun.cards.forEach(function (c) {
+    if (!(zrun.pick && zrun.pick.card === c)) c.x = Math.max(minX, c.x - v * dt);
+    minX = c.x + cw + gap;
+    c.el.style.left = c.x + 'px';
+    if (!(zrun.pick && zrun.pick.card === c) && zrun.t - c.born > zrun.sp.belt + 5) c.gone = true;
+  });
+  zrun.cards.filter(function (c) { return c.gone; }).forEach(function (c) { c.el.remove(); });
+  zrun.cards = zrun.cards.filter(function (c) { return !c.gone; });
+  var last = zrun.cards.length ? zrun.cards[zrun.cards.length - 1].x : -9999;
+  if (zrun.t >= zrun.cardAt && last < bw - cw - gap && zrun.cards.length < 4) {
+    zMakeCard();
+    zrun.cardAt = zrun.t + zrun.sp.card;
+  }
+}
+function zStartPick(e, c) {
+  if (!zrun || zrun.over || zrun.paused) return;
+  e.preventDefault();
   zrun.shovel = false;
-  speak(w.en);
+  var btn = document.getElementById('zshovel');
+  if (btn) btn.classList.remove('on');
+  if (zrun.pick && zrun.pick.card !== c) zrun.pick.card.el.classList.remove('sel', 'drag');
+  zrun.pick = { card: c, sx: e.clientX, sy: e.clientY, pid: e.pointerId, dragging: false };
+  c.el.classList.add('sel');
+  speak(c.en);
   beep(true);
-  syncHand();
-  paintHand();
 }
-function zCell(cell) {
-  if (!zrun || !cell) return;
-  var parts = cell.split('-');
-  var lane = +parts[0];
-  var col = +parts[1];
-  var plant = null;
-  zrun.plants.forEach(function (p) { if (p.lane === lane && p.col === col) plant = p; });
+function zMove(e) {
+  if (!zrun || !zrun.pick || e.pointerId !== zrun.pick.pid) return;
+  var p = zrun.pick;
+  if (!p.dragging && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > 10) {
+    p.dragging = true;
+    p.card.el.classList.add('drag');
+    var g = document.getElementById('zghost');
+    if (!g) {
+      g = document.createElement('div');
+      g.id = 'zghost';
+      g.className = 'zghost';
+      document.body.appendChild(g);
+    }
+    g.innerHTML = zPic(p.card.en);
+    g.style.display = 'block';
+  }
+  if (p.dragging) {
+    var ghost = document.getElementById('zghost');
+    if (ghost) { ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px'; }
+    zHighlight(zCellAt(e.clientX, e.clientY));
+    e.preventDefault();
+  }
+}
+function zUp(e) {
+  if (!zrun || !zrun.pick || (e.pointerId && e.pointerId !== zrun.pick.pid)) return;
+  var p = zrun.pick;
+  if (p.dragging) {
+    var cell = zCellAt(e.clientX, e.clientY);
+    var ghost = document.getElementById('zghost');
+    if (ghost) ghost.style.display = 'none';
+    p.card.el.classList.remove('drag');
+    zHighlight(null);
+    if (cell && zPlantAt(cell)) return;
+    p.dragging = false;
+    p.sx = null;
+  } else p.sx = null;
+}
+function zFieldDown(e) {
+  if (!zrun || zrun.over || zrun.paused) return;
+  var cell = zCellAt(e.clientX, e.clientY);
+  if (!cell) return;
   if (zrun.shovel) {
-    if (!plant) return;
-    zrun.plants = zrun.plants.filter(function (p) { return p.id !== plant.id; });
+    var plant = zrun.grid[cell.lane][cell.col];
+    if (plant) zRemovePlant(plant);
     zrun.shovel = false;
-    syncHand();
-    paintHand();
+    var btn = document.getElementById('zshovel');
+    if (btn) btn.classList.remove('on');
     return;
   }
-  if (zrun.selected) placeCard(zrun.selected, lane, col);
+  if (zrun.pick && zrun.pick.sx === null) zPlantAt(cell);
 }
-function spawnZ() {
-  if (!zrun.queue.length || zrun.zombies.length >= 2) return;
-  var w = zrun.queue.shift();
-  zrun.didSpawn = true;
-  zrun.zombies.push({ id: ++zrun.seq, lane: openLane(), en: w.en, zh: w.zh, x: 84, hp: 4, bite: 0 });
-  zrun.spawnIn = 9;
-  syncHand();
-  paintHand();
-  paintHud();
+function zPlantAt(cell) {
+  if (!zrun || !zrun.pick || zrun.grid[cell.lane][cell.col]) return false;
+  var c = zrun.pick.card;
+  zCancelPick();
+  zrun.cards = zrun.cards.filter(function (x) { return x !== c; });
+  c.el.remove();
+  var el = document.createElement('div');
+  el.className = 'ztur';
+  el.innerHTML = zPic(c.en);
+  var plant = { lane: cell.lane, col: cell.col, x: zColX(cell.col), en: c.en, zh: c.zh, cd: .35, hp: 3, miss: 0, proven: false, el: el };
+  el.style.left = plant.x + '%';
+  el.style.top = ((cell.lane + .58) * 33.333) + '%';
+  document.getElementById('zfield').appendChild(el);
+  zrun.plants.push(plant);
+  zrun.grid[cell.lane][cell.col] = plant;
+  var ahead = zAlive().some(function (m) { return m.lane === plant.lane && m.en === plant.en && m.x > plant.x; });
+  if (ahead) zrun.wrongStreak = 0;
+  else if (++zrun.wrongStreak >= 2) zHint();
+  beep(true);
+  return true;
 }
-function markDead(z, ok) {
-  if (!zrun || z.dying) return;
-  z.dying = ok ? 'kill' : 'in';
-  z.hp = 0;
-  zrun.log.push({ en: z.en, zh: z.zh, ok: ok });
-  if (ok) zrun.hits += 1;
-  else if (zrun.lives > 0) zrun.lives -= 1;
-  remember(wordByEn(z.en), ok);
-  note(ok ? ('打中了 ' + z.en + '  ' + z.zh) : (z.en + ' 走进来了 · ' + z.zh), ok, z.en);
-  speak(z.en);
-  beep(ok);
-  zrun.plants = zrun.plants.filter(function (p) { return p.en !== z.en; });
-  zrun.peas = zrun.peas.filter(function (p) { return p.en !== z.en; });
-  syncHand();
-  paintHand();
-  paintHud();
+function zRemovePlant(p) {
+  zrun.plants = zrun.plants.filter(function (x) { return x !== p; });
+  if (zrun.grid[p.lane]) zrun.grid[p.lane][p.col] = null;
+  zrun.mons.forEach(function (m) { if (m.eating === p) m.eating = null; });
+  p.el.remove();
 }
-function checkEnd() {
-  if (!zrun || zrun.over || !zrun.didSpawn) return;
-  if (zrun.lives <= 0 || (!zrun.queue.length && !zrun.zombies.length)) finishZ();
+function zHint() {
+  zrun.wrongStreak = 0;
+  zrun.idle = 0;
+  if (zrun.hints >= 3) return;
+  var need = zNeeded();
+  if (!need.length) return;
+  var m = need[0];
+  var c = null;
+  zrun.cards.forEach(function (card) { if (card.en === m.en) c = card; });
+  zrun.hints++;
+  if (c) c.el.classList.add('hint');
+  if (m.el) m.el.classList.add('hint');
+  zBanner('这只是 ' + m.en + '  ' + m.zh, false, m.en);
+  speak(m.en);
 }
-function finishZ() {
+function zPickWord() {
+  var on = {};
+  zAlive().forEach(function (m) { on[m.en] = 1; });
+  if (!zrun.bag.length) zrun.bag = shuffle(zrun.pack);
+  for (var i = 0; i < zrun.bag.length; i++) {
+    if (!on[zrun.bag[i].en]) return zrun.bag.splice(i, 1)[0];
+  }
+  return zrun.bag.shift();
+}
+function zSpawn() {
+  var w = zPickWord();
+  if (!w) return;
+  var lane = Math.floor(Math.random() * ZLANES);
+  if (lane === zrun.lastLane) lane = (lane + 1) % ZLANES;
+  zrun.lastLane = lane;
+  var el = document.createElement('div');
+  el.className = 'zmon';
+  el.innerHTML = '<div class="zsign">' + esc(w.en) + '</div>' + ZOMBIE_SVG;
+  var m = {
+    en: w.en, zh: w.zh, lane: lane, x: 90, hp: 2, dead: false, eating: null,
+    stun: 0, rage: 0, waiting: false, el: el,
+    speed: (90 - ZEND) / zrun.sp.cross
+  };
+  el.style.left = m.x + '%';
+  el.style.top = ((lane + .62) * 33.333) + '%';
+  document.getElementById('zfield').appendChild(el);
+  zrun.mons.push(m);
+}
+function zKill(m, byCart) {
+  if (m.dead) return;
+  m.dead = true;
+  m.el.style.opacity = '0.25';
+  setTimeout(function () { if (m.el) m.el.remove(); }, 400);
+  if (byCart) {
+    zBanner('小车撞飞了 ' + m.en + '  ' + m.zh, false, m.en);
+    speak(m.en);
+    zHud();
+    return;
+  }
+  zrun.hits++;
+  zrun.log.push({ en: m.en, zh: m.zh, ok: true });
+  remember(wordByEn(m.en), true);
+  zBanner('打中了 ' + m.en + '  ' + m.zh, true, m.en);
+  speak(m.en);
+  beep(true);
+  zHud();
+}
+function zFire(p) {
+  var el = document.createElement('div');
+  el.className = 'zpea';
+  var pea = { lane: p.lane, x: p.x + 3, en: p.en, plant: p, el: el };
+  el.style.left = pea.x + '%';
+  el.style.top = ((p.lane + .55) * 33.333) + '%';
+  document.getElementById('zfield').appendChild(el);
+  zrun.peas.push(pea);
+}
+function zHit(m, pea) {
+  var ok = pea.en === m.en;
+  if (ok) {
+    if (pea.plant && zrun.plants.indexOf(pea.plant) >= 0) pea.plant.proven = true;
+    m.hp -= 1;
+    m.stun = .45;
+    m.x = Math.min(96, m.x + 1.2);
+  } else {
+    m.rage = 2;
+    var p = pea.plant;
+    if (p && zrun.plants.indexOf(p) >= 0 && !p.proven && ++p.miss >= 2) {
+      p.el.classList.add('wilt');
+      setTimeout(function () { if (zrun && zrun.plants.indexOf(p) >= 0) zRemovePlant(p); }, 280);
+    }
+  }
+  if (m.hp <= 0) {
+    zKill(m);
+    if (ok && pea.plant && zrun && zrun.plants.indexOf(pea.plant) >= 0) zRemovePlant(pea.plant);
+  }
+}
+function zBreach(m) {
+  m.waiting = true;
+  var cart = null;
+  zrun.carts.forEach(function (c) { if (c.lane === m.lane && c.state === 'ready') cart = c; });
+  if (!cart) {
+    zrun.log.push({ en: m.en, zh: m.zh, ok: false });
+    remember(wordByEn(m.en), false);
+    zFinish(false);
+    return;
+  }
+  cart.state = 'go';
+  beep(false);
+  zBanner(m.en + ' 走到家门口了 · ' + m.zh, false, m.en);
+}
+function zFinish(won) {
   if (!zrun || zrun.over) return;
   zrun.over = true;
   state.zlog = zrun.log.slice();
   state.zhits = zrun.hits;
-  state.zlives = zrun.lives;
+  state.zlives = zrun.carts.filter(function (c) { return c.state === 'ready' || c.state === 'go'; }).length;
+  state.zstars = won ? (state.zlives >= 3 ? 3 : state.zlives >= 2 ? 2 : 1) : 0;
+  state.zwon = won;
   stopZombie();
   state.screen = 'zresult';
   render();
 }
-function zTick(ts) {
-  if (!zrun || state.screen !== 'zombie' || zrun.over) return;
-  var dt = Math.max(0, Math.min(0.05, (ts - zrun.last) / 1000));
-  zrun.last = ts;
-  if (zrun.queue.length && zrun.zombies.length < 2) {
-    zrun.spawnIn -= dt;
-    if (zrun.spawnIn <= 0) spawnZ();
+function zStep(dt) {
+  if (!zrun || zrun.over) return;
+  zrun.t += dt;
+  zStepBelt(dt);
+  if (!zrun || zrun.over) return;
+  var waveN = zrun.waves[zrun.wave];
+  if (zrun.wave < zrun.waves.length) {
+    if (zrun.spawned < waveN && zrun.t >= zrun.spawnAt && zAlive().length < 3) {
+      zSpawn();
+      zrun.spawned++;
+      zrun.spawnAt = zrun.t + zrun.sp.gap;
+      zHud();
+    }
+    if (zrun.spawned >= waveN && !zAlive().length && zrun.spawned > 0) {
+      zrun.wave++;
+      zrun.spawned = 0;
+      if (zrun.wave >= zrun.waves.length) return zFinish(true);
+      zBanner('第 ' + (zrun.wave + 1) + ' 波', true);
+      zrun.spawnAt = zrun.t + 2.4;
+      zHud();
+    }
   }
+  if (!zrun || zrun.over) return;
   zrun.plants.forEach(function (p) {
     p.cd -= dt;
     if (p.cd > 0) return;
-    var cx = colX(p.col);
-    var target = null;
-    zrun.zombies.forEach(function (z) {
-      if (z.dying || z.lane !== p.lane || z.en !== p.en || z.x <= cx - 2) return;
-      if (!target || z.x < target.x) target = z;
+    var range = ZCW * 3.2;
+    var can = zAlive().some(function (m) {
+      return m.lane === p.lane && m.x > p.x && m.x - p.x <= range && (!p.proven || m.en === p.en);
     });
-    if (target) {
-      p.cd = 1.15;
-      zrun.peas.push({ id: ++zrun.seq, lane: p.lane, x: cx, en: p.en });
-    }
+    if (can) { zFire(p); p.cd = 1.35; }
   });
+  var peas = [];
   zrun.peas.forEach(function (pea) {
-    pea.x += 46 * dt;
-    if (pea.dead || pea.x > 100) { pea.dead = true; return; }
+    pea.x += 42 * dt;
     var hit = null;
-    zrun.zombies.forEach(function (z) {
-      if (z.dying || z.hp <= 0 || z.lane !== pea.lane || z.en !== pea.en) return;
-      if (pea.x >= z.x - 2 && pea.x <= z.x + 14 && (!hit || z.x < hit.x)) hit = z;
+    zAlive().forEach(function (m) {
+      if (m.lane !== pea.lane) return;
+      if (pea.plant && pea.plant.proven && m.en !== pea.en) return;
+      if (pea.x >= m.x - 3 && pea.x <= m.x + 5 && (!hit || m.x < hit.x)) hit = m;
     });
-    if (hit) {
-      pea.dead = true;
-      hit.hp -= 1;
-      if (hit.hp <= 0) markDead(hit, true);
-    }
-  });
-  zrun.zombies.slice().forEach(function (z) {
-    if (z.dying || z.hp <= 0) return;
-    var held = false;
-    zrun.zombies.forEach(function (o) {
-      if (o.dying || o.id === z.id || o.lane !== z.lane) return;
-      if (o.x < z.x && z.x - o.x < 12) held = true;
-    });
-    var blocker = null;
-    zrun.plants.forEach(function (p) {
-      if (p.lane !== z.lane) return;
-      var cx = colX(p.col);
-      if (z.x <= cx + 7 && z.x >= cx - 8) blocker = p;
-    });
-    if (blocker && blocker.en !== z.en) {
-      zrun.plants = zrun.plants.filter(function (p) { return p.id !== blocker.id; });
-      note('这张是 ' + blocker.zh + '，僵尸举的是 ' + z.en, false, z.en);
-      beep(false);
-      syncHand();
-      paintHand();
-    } else if (blocker && blocker.en === z.en) {
-      held = true;
-      z.x = colX(blocker.col) + 7;
-      z.bite += dt;
-      if (z.bite > 0.55) {
-        z.bite = 0;
-        z.hp -= 1;
-        if (z.hp <= 0) markDead(z, true);
-      }
-    }
-    if (!z.dying && !held) z.x -= 3.2 * dt;
-    if (!z.dying && z.x < 8) markDead(z, false);
+    if (hit) { pea.el.remove(); zHit(hit, pea); return; }
+    if (pea.x > 104) { pea.el.remove(); return; }
+    pea.el.style.left = pea.x + '%';
+    peas.push(pea);
   });
   if (!zrun || zrun.over) return;
-  zrun.zombies = zrun.zombies.filter(function (z) { return !z.dying; });
-  zrun.peas = zrun.peas.filter(function (p) { return !p.dead && p.x <= 100; });
-  paintActors();
-  checkEnd();
-  if (zrun && !zrun.over && state.screen === 'zombie') zrun.raf = requestAnimationFrame(zTick);
+  zrun.peas = peas;
+  var urgent = zNeeded();
+  if (!urgent.length) zrun.idle = 0;
+  else if ((zrun.idle += dt) >= 6) zHint();
+  zrun.mons.slice().forEach(function (m) {
+    if (!zrun || m.dead) return;
+    if (m.rage > 0) m.rage -= dt;
+    if (m.stun > 0) m.stun -= dt;
+    else if (m.eating && m.eating.proven && m.eating.en !== m.en) m.eating = null;
+    else if (m.eating) {
+      var p = m.eating;
+      if (zrun.plants.indexOf(p) < 0) m.eating = null;
+      else {
+        p.hp -= dt * (m.en === p.en ? 1 : 6);
+        if (p.hp <= 0) {
+          if (m.en !== p.en) zBanner('这张是 ' + p.zh + '，僵尸举的是 ' + m.en, false, m.en);
+          zRemovePlant(p);
+          m.eating = null;
+        }
+      }
+    } else if (!m.waiting) {
+      var block = null;
+      zrun.plants.forEach(function (p) {
+        if (p.lane === m.lane && p.x < m.x && m.x - p.x < 7 && !(p.proven && p.en !== m.en)) block = p;
+      });
+      if (block) m.eating = block;
+      else m.x -= m.speed * (m.rage > 0 ? 1.7 : 1) * dt;
+      if (m.x <= ZEND) { m.x = ZEND; zBreach(m); }
+    }
+    if (m.el && !m.dead) {
+      m.el.style.left = m.x + '%';
+      m.el.style.top = ((m.lane + .62) * 33.333) + '%';
+    }
+  });
+  if (!zrun || zrun.over) return;
+  zrun.carts.forEach(function (c) {
+    if (c.state !== 'go') return;
+    c.x += 55 * dt;
+    c.el.style.left = c.x + '%';
+    zrun.mons.forEach(function (m) {
+      if (!m.dead && m.lane === c.lane && m.x <= c.x + 6) zKill(m, true);
+    });
+    if (c.x > 108) { c.state = 'gone'; c.el.style.display = 'none'; }
+  });
+  zrun.mons = zrun.mons.filter(function (m) { return !m.dead; });
 }
-function zPtrDown(e) {
-  if (!zrun || state.screen !== 'zombie') return;
-  var card = e.target.closest('[data-card]');
-  if (!card) return;
-  zrun.drag = { en: card.getAttribute('data-card'), x: e.clientX, y: e.clientY, moved: false, pid: e.pointerId };
-  var ghost = document.getElementById('zghost');
-  if (!ghost) {
-    ghost = document.createElement('div');
-    ghost.id = 'zghost';
-    ghost.className = 'zghost';
-    document.body.appendChild(ghost);
+function zTick(ts) {
+  if (!zrun || state.screen !== 'zombie' || zrun.over) return;
+  var dt = Math.max(0, Math.min(.05, (ts - zrun.last) / 1000));
+  zrun.last = ts;
+  if (!zrun.paused) zStep(dt);
+  if (zrun && !zrun.over) zrun.raf = requestAnimationFrame(zTick);
+}
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden && zrun && !zrun.over && state.screen === 'zombie') {
+    zrun.paused = true;
+    var p = document.getElementById('zpause');
+    if (p) p.classList.remove('hide');
   }
-  ghost.innerHTML = pictureOf(zrun.drag.en);
-  ghost.style.display = 'none';
-}
-function zPtrMove(e) {
-  if (!zrun || !zrun.drag || e.pointerId !== zrun.drag.pid) return;
-  var dx = e.clientX - zrun.drag.x;
-  var dy = e.clientY - zrun.drag.y;
-  if (dx * dx + dy * dy > 36) zrun.drag.moved = true;
-  if (!zrun.drag.moved) return;
-  var ghost = document.getElementById('zghost');
-  if (!ghost) return;
-  ghost.style.display = 'block';
-  ghost.style.left = e.clientX + 'px';
-  ghost.style.top = e.clientY + 'px';
-  e.preventDefault();
-}
-function zPtrUp(e) {
-  if (!zrun || !zrun.drag || (e.pointerId && e.pointerId !== zrun.drag.pid)) return;
-  var d = zrun.drag;
-  zrun.drag = null;
-  var ghost = document.getElementById('zghost');
-  if (ghost) ghost.style.display = 'none';
-  if (!d.moved) {
-    zrun.selected = zrun.selected === d.en ? '' : d.en;
-    zrun.shovel = false;
-    paintHand();
-    return;
-  }
-  var el = document.elementFromPoint(e.clientX, e.clientY);
-  var cell = el && el.closest ? el.closest('[data-cell]') : null;
-  if (cell) {
-    var parts = cell.getAttribute('data-cell').split('-');
-    placeCard(d.en, +parts[0], +parts[1]);
-  }
-}
+});
 function startZombie(catId) {
   stopZombie();
   var pack = zPack(catId);
   if (!pack.length) return;
+  var speed = ZSPEEDS[state.zspeed || 0] || ZSPEEDS[0];
+  var grid = [];
+  for (var i = 0; i < ZLANES; i++) grid.push([null, null, null, null, null]);
   zrun = {
-    catId: catId,
-    pack: pack,
-    queue: pack.slice(),
-    zombies: [],
-    plants: [],
-    peas: [],
-    hand: [],
-    lives: 3,
-    hits: 0,
-    log: [],
-    seq: 1,
-    spawnIn: 0.35,
-    selected: '',
-    shovel: false,
-    didSpawn: false,
-    over: false,
-    raf: 0,
-    last: 0,
-    drag: null
+    pack: pack, bag: pack.slice(), waves: zWaves(pack.length), wave: 0, spawned: 0,
+    sp: speed, grid: grid, plants: [], mons: [], peas: [], cards: [], carts: [],
+    hits: 0, log: [], t: 0, last: 0, spawnAt: .6, cardAt: .15, sinceNeed: 0,
+    hints: 0, idle: 0, wrongStreak: 0, lastLane: -1, shovel: false, paused: false,
+    pick: null, over: false, raf: 0
   };
   state.screen = 'zombie';
   render();
-  note('僵尸举着英文。把下面的图拖到它那一行，对上了才打得中。');
-  syncHand();
-  paintHud();
-  paintHand();
-  document.addEventListener('pointerdown', zPtrDown);
-  document.addEventListener('pointermove', zPtrMove, { passive: false });
-  document.addEventListener('pointerup', zPtrUp);
-  document.addEventListener('pointercancel', zPtrUp);
+  var field = document.getElementById('zfield');
+  for (var lane = 0; lane < ZLANES; lane++) {
+    var cart = document.createElement('div');
+    cart.className = 'zcart';
+    cart.textContent = '🚗';
+    cart.style.left = '10%';
+    field.querySelector('.zlane[data-lane="' + lane + '"]').appendChild(cart);
+    zrun.carts.push({ lane: lane, x: 10, state: 'ready', el: cart });
+  }
+  field.addEventListener('pointerdown', zFieldDown);
+  document.addEventListener('pointermove', zMove, { passive: false });
+  document.addEventListener('pointerup', zUp);
+  document.addEventListener('pointercancel', zUp);
+  zBanner('卡片从右边过来。拖到这只僵尸的那一行，对上了才打得中。');
+  zHud();
+  zMakeCard();
   zrun.last = performance.now();
   zrun.raf = requestAnimationFrame(zTick);
 }
 function renderZMenu() {
-  var html = '<div class="bar"><button class="back" data-act="home" aria-label="返回">←</button><div class="grow"><div class="kicker">单词卡</div><div class="title">打僵尸</div></div></div>';
-  html += '<p class="why">和单词保卫战一样：僵尸举着英文走过来，下面是图和中文。把图拖到它那一行，种在草地上。图和英文对上了，才会发射打中。拖错了，僵尸把图吃掉。走到左边的房子，掉一颗心。</p>';
-  html += '<div class="group">选一关，出来 8 只</div>';
+  if (state.zspeed == null) state.zspeed = 0;
+  var html = '<div class="bar"><button class="back" data-act="home" aria-label="返回">←</button><div class="grow"><div class="kicker">单词保卫战</div><div class="title">打僵尸</div></div></div>';
+  html += '<p class="why">和你看到的一样：上面是一条传送带，单词卡自己滑过来。僵尸举着英文。把卡片拖到它那一行的泥地上。图和英文对上了，豆子才打得中。拖错了会被踩扁。每行有一辆小车，小车用完就结束。</p>';
+  html += '<div class="zspeeds">';
+  ZSPEEDS.forEach(function (s, i) {
+    html += '<button data-act="zspeed" data-i="' + i + '"' + (state.zspeed === i ? ' class="on"' : '') + '>' + s.name + '</button>';
+  });
+  html += '</div>';
+  html += '<div class="group">选一关</div>';
   CATS.forEach(function (c) {
     html += '<button class="level tone-' + c.tone + '" data-act="zstart" data-id="' + c.id + '"><span class="bubble">' + c.emoji + '</span><span class="card"><b>' + c.name + '</b><span class="meta"><span>' + wordsIn(c.id).length + ' 个词</span></span></span></button>';
   });
-  html += '<div class="side"><button data-act="zstart" data-id="mix">混合 8 只</button></div>';
+  html += '<div class="side"><button data-act="zstart" data-id="mix">混合 10 只</button></div>';
   return html;
 }
 function renderZombie() {
-  var html = '<div class="bar"><button class="back" data-act="home" aria-label="返回">←</button><div class="grow"><div class="kicker">打僵尸</div><div class="title" id="zprog"></div></div><div id="zhearts" style="color:#d94a38;font-size:20px;letter-spacing:2px"></div></div>';
-  html += '<div class="znote" id="znote"></div>';
-  html += '<div class="lawn" id="lawn"><div class="house"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M2 30 L24 8 L46 30 V60 H2 Z" fill="#d4654e"/><rect x="18" y="38" width="12" height="22" rx="1" fill="#f6e7cf"/></svg></div>';
-  for (var lane = 0; lane < 3; lane++) {
-    for (var col = 0; col < 4; col++) {
-      var pos = cellPos(lane, col);
-      html += '<button class="cell" data-act="zplant" data-cell="' + lane + '-' + col + '" style="left:' + pos.left + ';top:' + pos.top + ';width:' + pos.w + ';height:' + pos.h + '" aria-label="种在这里"></button>';
+  var html = '<div class="zscreen">';
+  html += '<div class="zbar"><button class="back" data-act="home" aria-label="返回">←</button><div class="grow"><div class="title" id="zwave">打僵尸</div></div><button class="ztool" id="zshovel" data-act="zshovel">铲子</button></div>';
+  html += '<div class="zbelt" id="zbelt"></div>';
+  html += '<div class="zfield" id="zfield">';
+  html += '<div class="zhouse"><svg viewBox="0 0 48 64" aria-hidden="true"><path d="M2 30 L24 8 L46 30 V60 H2 Z" fill="#d4654e"/><rect x="18" y="38" width="12" height="22" rx="1" fill="#f6e7cf"/></svg></div>';
+  for (var lane = 0; lane < ZLANES; lane++) {
+    html += '<div class="zlane" data-lane="' + lane + '" style="top:' + (lane * 33.333) + '%;height:33.333%">';
+    html += '<div class="zsoil" style="left:' + ZCOL0 + '%;width:' + (ZCW * ZCOLS - 2) + '%"></div>';
+    for (var col = 0; col < ZCOLS; col++) {
+      html += '<div class="zcell" data-cell="' + lane + '-' + col + '" style="left:' + (ZCOL0 + col * ZCW) + '%;width:' + (ZCW - 1.2) + '%"></div>';
     }
+    html += '</div>';
   }
-  html += '<div class="zactors" id="zactors"></div></div>';
-  html += '<div class="zhand" id="zhand"></div>';
+  html += '<div class="zfloat" id="zfloat"></div>';
+  html += '<button class="zpause hide" id="zpause" data-act="zresume">暂停了，点一下继续</button>';
+  html += '</div></div>';
   return html;
 }
 function renderZResult() {
   var log = state.zlog || [];
   var hits = state.zhits || 0;
+  var stars = state.zstars || 0;
   var misses = log.filter(function (w) { return !w.ok; });
-  var html = '<div class="bar"><button class="back" data-act="home" aria-label="返回">←</button><div class="grow"><div class="kicker">打僵尸</div><div class="title">' + (state.zlives > 0 ? '这一波挡住了' : '僵尸进家了') + '</div></div></div>';
-  html += '<div class="score">' + hits + '<small> / ' + log.length + '</small></div>';
-  html += '<p class="why">' + (misses.length ? '没挡住的词在下面，点小图还能听。' : '全打中了。') + '</p>';
+  var starHtml = '';
+  for (var i = 0; i < 3; i++) starHtml += i < stars ? '★' : '☆';
+  var html = '<div class="bar"><button class="back" data-act="home" aria-label="返回">←</button><div class="grow"><div class="kicker">打僵尸</div><div class="title">' + (state.zwon ? '守住了' : '小车用完了') + '</div></div></div>';
+  html += '<div class="score">' + starHtml + '</div>';
+  html += '<p class="why">打中 ' + hits + ' 只。' + (misses.length ? '没挡住的词在下面，点小图还能听。' : '这一波都对上了。') + '</p>';
   (misses.length ? misses : log).forEach(function (w) {
     html += '<div class="miss">' + pictureOf(w.en) + '<span><b class="en">' + esc(w.en) + '</b><br><span class="zh">' + esc(w.zh) + '</span></span><button class="horn" data-act="say" data-say="' + esc(w.en) + '">🔊</button></div>';
   });
@@ -2408,13 +2586,20 @@ document.getElementById('app').addEventListener('click', function (e) {
   if (act === 'again') return start(state.mode);
   if (act === 'share') return sharePage();
   if (act === 'zmenu') { stopZombie(); state.screen = 'zmenu'; render(); return; }
+  if (act === 'zspeed') { state.zspeed = +b.getAttribute('data-i'); render(); return; }
   if (act === 'zstart') return startZombie(b.getAttribute('data-id'));
-  if (act === 'zplant') return zCell(b.getAttribute('data-cell'));
   if (act === 'zshovel') {
     if (!zrun) return;
     zrun.shovel = !zrun.shovel;
-    zrun.selected = '';
-    paintHand();
+    zCancelPick();
+    b.classList.toggle('on', zrun.shovel);
+    return;
+  }
+  if (act === 'zresume') {
+    if (!zrun) return;
+    zrun.paused = false;
+    var pause = document.getElementById('zpause');
+    if (pause) pause.classList.add('hide');
     return;
   }
 });
